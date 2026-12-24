@@ -99,6 +99,7 @@ body.ih-split{padding:0 0 64px}
   .ih-pane{padding:16px}
 }
 </style>
+<script src="/portal/ih-mail.js"></script>
 </head>
 <body>
 <nav class="ih-topbar" aria-label="IELTS Harper">
@@ -784,7 +785,6 @@ function submitAll() {
   statusEl.innerHTML = "⏳ Sending your score to the teacher...";
 
   const formData = new FormData();
-  formData.append("access_key", "8657478a-0a29-474e-af86-8e7b33d4cf56");
   formData.append("subject", "IELTS Quiz Result - " + nameVal + " - " + correct + "/" + total);
   formData.append("from_name", "IELTS Quiz Auto-Submit");
   formData.append("Student Name", nameVal);
@@ -793,7 +793,7 @@ function submitAll() {
   formData.append("Submitted At", ts);
   formData.append("Answer Details", lines.join("\n"));
 
-  fetch("https://api.web3forms.com/submit", {
+  ihMail({
     method: "POST",
     body: formData
   })
